@@ -1,0 +1,151 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Unbounded:wght@900&family=Inter:wght@300;400;500&display=swap');
+
+/* ─── CSS Custom Properties ─────────────────────────────── */
+:root {
+  --font-unbounded: 'Unbounded', sans-serif;
+  --font-inter: 'Inter', system-ui, sans-serif;
+
+  --canvas: #1C1C1C;
+  --card: #000000;
+  --showreel: #E2DDD7;
+  --ink: #F0EEE9;
+  --muted: rgba(255, 255, 255, 0.45);
+  --faint: rgba(255, 255, 255, 0.18);
+  --divider: #111111;
+  --border: rgba(255, 255, 255, 0.07);
+
+  --gap: 10px;
+  --pad: 10px;
+  --r-card: 22px;
+  --r-inner: 12px;
+
+  --expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --expo-io: cubic-bezier(0.76, 0, 0.24, 1);
+  --layout-duration: 0.7s;
+}
+
+/* ─── Reset ─────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--canvas);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-family: var(--font-inter);
+  color: var(--ink);
+}
+
+/* ─── Responsive gap/padding ─────────────────────────────── */
+@media (max-width: 640px) {
+  :root {
+    --gap: 8px;
+    --pad: 8px;
+    --r-card: 18px;
+  }
+}
+
+/* ─── Scrollbar ──────────────────────────────────────────── */
+.scroll-inner::-webkit-scrollbar { width: 2px; }
+.scroll-inner::-webkit-scrollbar-track { background: transparent; }
+.scroll-inner::-webkit-scrollbar-thumb {
+  background: #252525;
+  border-radius: 99px;
+}
+.scroll-inner {
+  scrollbar-width: thin;
+  scrollbar-color: #252525 transparent;
+}
+
+/* ─── Big outlined display typography ───────────────────── */
+.big-outline {
+  font-family: var(--font-unbounded);
+  font-weight: 900;
+  line-height: 0.84;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.88);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  user-select: none;
+  display: block;
+  pointer-events: none;
+}
+
+/* ─── Animations ─────────────────────────────────────────── */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-up {
+  animation: fadeUp 0.55s var(--expo) both;
+}
+
+/* Stagger delays */
+.delay-1 { animation-delay: 0.06s; }
+.delay-2 { animation-delay: 0.12s; }
+.delay-3 { animation-delay: 0.18s; }
+.delay-4 { animation-delay: 0.24s; }
+.delay-5 { animation-delay: 0.30s; }
+
+/* ─── Project card hover ─────────────────────────────────── */
+.project-card {
+  transition: transform 0.35s var(--expo);
+}
+.project-card:hover {
+  transform: scale(1.012);
+}
+
+/* ─── Pulse dot ──────────────────────────────────────────── */
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.4); }
+  50% { opacity: 0.7; box-shadow: 0 0 0 4px rgba(34, 197, 94, 0); }
+}
+.pulse-dot {
+  animation: pulseDot 2.4s ease-in-out infinite;
+}
+
+/* ─── Hover underline ────────────────────────────────────── */
+.hover-line {
+  position: relative;
+  display: inline-block;
+}
+.hover-line::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.4);
+  transition: width 0.3s var(--expo);
+}
+.hover-line:hover::after { width: 100%; }
+
+/* ─── Card hover highlight ───────────────────────────────── */
+.card-hover {
+  transition: background 0.3s var(--expo);
+}
+.card-hover:hover {
+  background: #080808;
+}
